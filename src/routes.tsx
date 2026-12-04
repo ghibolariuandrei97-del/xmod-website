@@ -10,6 +10,8 @@ import About from "./pages/About";
 import NotFound from "./pages/NotFound";
 import Converter from "./pages/Converter";
 import Community from "./pages/Community";
+import { Topic, NewTopic, GuideTopic } from "./pages/ForumTopic";
+import { GUIDES } from "./data/guides";
 
 export interface Route { path: string; title: string; description: string; Component: ComponentType }
 
@@ -33,8 +35,11 @@ export const ROUTES: Route[] = [
     description: "Download the latest xmod release, extensions and tools. Changelog and installation steps." },
   { path: "/converter", Component: Converter, title: "Pawn → Lua converter — xmod",
     description: "Convert AMX Mod X Pawn plugins (.sma) to xmod Lua in your browser. Maps commands, cvars, events, Ham and ReAPI hooks, tasks, HUD, nVault and more." },
-  { path: "/community", Component: Community, title: "Community forum — xmod",
-    description: "The xmod forum on GitHub Discussions: questions and answers, plugins, ideas and announcements." },
+  { path: "/community", Component: Community, title: "Forum — xmod",
+    description: "The xmod forum: questions and answers, plugins, ideas and announcements. Read freely, post with your GitHub account." },
+  { path: "/community/topic", Component: Topic, title: "Topic — xmod forum", description: "A discussion on the xmod forum." },
+  { path: "/community/new", Component: NewTopic, title: "New topic — xmod forum", description: "Start a new topic on the xmod forum." },
+  ...GUIDES.map((g) => ({ path: `/community/guide/${g.slug}`, Component: () => <GuideTopic slug={g.slug} />, title: `${g.title} — xmod forum`, description: g.summary })),
   { path: "/about", Component: About, title: "About — xmod",
     description: "Why xmod exists, its goals, architecture and philosophy, and its place in the GoldSrc ecosystem." },
 ];
