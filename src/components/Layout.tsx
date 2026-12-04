@@ -39,6 +39,7 @@ export function Nav() {
         <div className={"mobile-menu" + (open ? " open" : "")} id="mobile-menu" aria-hidden={!open}>
           <Link to="/" className={"ml" + (path === "/" ? " active" : "")}>Home <I.arrow width={18} /></Link>
           {NAV.map((n) => <Link key={n.to} to={n.to} className={"ml" + (active(n.to) ? " active" : "")}>{n.label} <I.arrow width={18} /></Link>)}
+          <Link to="/about" className={"ml" + (active("/about") ? " active" : "")}>About <I.arrow width={18} /></Link>
           <div className="btns">
             <Ext className="btn primary" href={WIKI}><I.book width={18} /> Wiki</Ext>
             <Ext className="btn" href={REPO}><I.github width={18} /> GitHub</Ext>
@@ -65,6 +66,7 @@ export function Footer() {
               <li><Link to="/features">Features</Link></li>
               <li><Link to="/nexus">Nexus</Link></li>
               <li><Link to="/ecosystem">Ecosystem</Link></li>
+              <li><Link to="/community">Forum</Link></li>
               <li><Link to="/about">About</Link></li>
             </ul>
           </div>
@@ -74,6 +76,7 @@ export function Footer() {
               <li><Link to="/docs">Documentation</Link></li>
               <li><Link to="/developers">Developers</Link></li>
               <li><Ext href={wiki("Your-First-Plugin")}>First plugin</Ext></li>
+              <li><Link to="/converter">Pawn → Lua converter</Link></li>
               <li><Ext href={wiki("Function-Index")}>Function index</Ext></li>
             </ul>
           </div>

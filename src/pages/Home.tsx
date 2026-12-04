@@ -20,7 +20,7 @@ const TOOLS = [
   { ico: I.terminal, t: "xcmd", d: "One stand-alone program: builds FTP-ready install folders, manages packages, live server monitor, tactical map and a world server browser.", to: wiki("xcmd") },
   { ico: I.ai, t: "AI knowledge files", d: "xmod_skills.md and its siblings ship with the packages: the whole API in a form you can give to an AI assistant to write plugins with you.", to: wiki("Home", "links") },
   { ico: I.log, t: "metalog", d: "Five log levels, Markdown log files per day, caller file:line on every line, and a master switch that turns all logging into empty functions.", to: wiki("Library-metalog") },
-  { ico: I.check, t: "xmod check", d: "Re-checks every plugin file — syntax and every xmod.* name — without running it.", to: wiki("Installation", "server-console-commands") },
+  { ico: I.code, t: "Pawn → Lua converter", d: "Paste an AMX Mod X plugin and get xmod Lua back, with every place that needs a human marked TODO. Runs in your browser.", to: "/converter" },
 ];
 
 const DOC_PREVIEW = ["Your-First-Plugin", "Events", "API-Player", "Hooks-ReAPI", "NexusScript", "Porting-from-AMXX"];
@@ -197,12 +197,15 @@ export default function Home() {
           <div className="grid g4">
             {TOOLS.map((t, i) => (
               <Reveal key={t.t} delay={i * 60}>
-                <Ext href={t.to} className="card hover" style={{ height: "100%" }}>
-                  <div className="ico"><t.ico /></div>
-                  <h3>{t.t}</h3>
-                  <p>{t.d}</p>
-                  <span className="more">Read more <I.ext width={14} /></span>
-                </Ext>
+                {t.to.startsWith("/") ? (
+                  <Link to={t.to} className="card hover" style={{ height: "100%" }}>
+                    <div className="ico"><t.ico /></div><h3>{t.t}</h3><p>{t.d}</p><span className="more">Open the converter <I.arrow width={14} /></span>
+                  </Link>
+                ) : (
+                  <Ext href={t.to} className="card hover" style={{ height: "100%" }}>
+                    <div className="ico"><t.ico /></div><h3>{t.t}</h3><p>{t.d}</p><span className="more">Read more <I.ext width={14} /></span>
+                  </Ext>
+                )}
               </Reveal>
             ))}
           </div>

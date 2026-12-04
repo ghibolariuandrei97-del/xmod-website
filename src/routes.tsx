@@ -8,6 +8,8 @@ import Developers from "./pages/Developers";
 import Downloads from "./pages/Downloads";
 import About from "./pages/About";
 import NotFound from "./pages/NotFound";
+import Converter from "./pages/Converter";
+import Community from "./pages/Community";
 
 export interface Route { path: string; title: string; description: string; Component: ComponentType }
 
@@ -29,6 +31,10 @@ export const ROUTES: Route[] = [
     description: "Build on xmod: Lua plugins, plugin lifecycle, development workflow, Codex, NexusScript and C++ extensions." },
   { path: "/downloads", Component: Downloads, title: "Download xmod",
     description: "Download the latest xmod release, extensions and tools. Changelog and installation steps." },
+  { path: "/converter", Component: Converter, title: "Pawn → Lua converter — xmod",
+    description: "Convert AMX Mod X Pawn plugins (.sma) to xmod Lua in your browser. Maps commands, cvars, events, Ham and ReAPI hooks, tasks, HUD, nVault and more." },
+  { path: "/community", Component: Community, title: "Community forum — xmod",
+    description: "The xmod forum on GitHub Discussions: questions and answers, plugins, ideas and announcements." },
   { path: "/about", Component: About, title: "About — xmod",
     description: "Why xmod exists, its goals, architecture and philosophy, and its place in the GoldSrc ecosystem." },
 ];

@@ -34,6 +34,7 @@ export const NAV = [
   { to: "/nexus", label: "Nexus" },
   { to: "/ecosystem", label: "Ecosystem" },
   { to: "/developers", label: "Developers" },
+  { to: "/converter", label: "Converter" },
+  { to: "/community", label: "Forum" },
   { to: "/downloads", label: "Download" },
-  { to: "/about", label: "About" },
 ];
