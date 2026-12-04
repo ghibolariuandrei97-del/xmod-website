@@ -11,9 +11,10 @@ export const GUIDES: Guide[] = [
       { h: "Where to post" },
       { ul: [
         "Q&A — help with a plugin, an error or the installation. When an answer solves it, mark it as the answer.",
-        "Show and tell — plugins, mods and servers built with xmod.",
-        "Ideas — features you'd like in xmod, Nexus or the extensions.",
-        "General — everything else.",
+        "xmod Plugins .Lua — plugins and mods you wrote, or are writing, in Lua.",
+        "xmod Extensions (.dll/.so) — C++ extensions: Codex, ModCreator, xbots, xmod_query, or your own.",
+        "Bugs/Requests — something broken in xmod, or a feature you'd like.",
+        "General — everything else. News — announcements from the maintainers.",
       ] },
       { h: "Asking for help" },
       { ul: [
@@ -23,7 +24,7 @@ export const GUIDES: Guide[] = [
         "Search the documentation first — most questions are already answered there.",
       ] },
       { h: "Rules" },
-      { ul: ["Be kind. Everyone here builds for the same old game in their free time.", "No advertising of paid services, no cheats.", "Bugs in xmod itself go to GitHub Issues, so they can be tracked and closed."] },
+      { ul: ["Be kind. Everyone here builds for the same old game in their free time.", "No advertising of paid services, no cheats.", "One problem per topic, with a title that says what it is."] },
     ],
   },
   {
@@ -43,7 +44,7 @@ export const GUIDES: Guide[] = [
     ],
   },
   {
-    slug: "porting-first-plugin", title: "Porting your first AMXX plugin, step by step", category: "General",
+    slug: "porting-first-plugin", title: "Porting your first AMXX plugin, step by step", category: "xmod Plugins .Lua",
     summary: "From a .sma file to a running xmod plugin with the converter, xmod check and xmod reload.",
     body: [
       { h: "1. Convert" },
@@ -69,16 +70,16 @@ export const GUIDES: Guide[] = [
       ] },
       { h: "Please report" },
       { ul: ["Your platform (Windows / Linux), xmod version and whether the client is Steam or another build.", "What you expected and what happened; for script errors, the output of nexus_lua_list in the game console."] },
-      { p: "Replies below. Bugs with steps to reproduce are best as GitHub Issues." },
+      { p: "Replies below. A bug with steps to reproduce deserves its own topic in Bugs/Requests." },
     ],
   },
   {
-    slug: "show-your-server", title: "Show your server and your plugins", category: "Show and tell",
+    slug: "show-your-server", title: "Show your server and your plugins", category: "xmod Plugins .Lua",
     summary: "Running xmod somewhere? Tell everyone what you built.",
     body: [
       { p: "Running xmod on a server, or wrote a plugin worth sharing? Reply here with:" },
       { ul: ["the server name and address (if it's public),", "the mod or plugins you run on xmod,", "a screenshot or a link to the code, if you want to share it."] },
-      { p: "Larger projects deserve their own topic in Show and tell." },
+      { p: "Larger projects deserve their own topic in xmod Plugins .Lua." },
     ],
   },
 ];

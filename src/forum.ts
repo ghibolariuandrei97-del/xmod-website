@@ -42,4 +42,6 @@ export function ago(iso: string): string {
   return r;
 }
 
-export const CAT_STYLE: Record<string, string> = { "q-a": "green", general: "blue", ideas: "amber", "show-and-tell": "violet", announcements: "", polls: "" };
+export const CAT_STYLE: Record<string, string> = { "q-a": "green", general: "blue", "bugs-requests": "amber", "xmod-plugins-lua": "violet", "xmod-extensions-dll-so": "violet", news: "", ideas: "amber", "show-and-tell": "violet" };
+/** slug the way GitHub makes it from a category name */
+export const slugOf = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

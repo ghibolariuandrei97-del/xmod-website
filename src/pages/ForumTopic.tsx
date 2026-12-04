@@ -4,7 +4,7 @@ import { I } from "../components/Icons";
 import { Code } from "../components/Code";
 import { Giscus } from "../components/Giscus";
 import { GUIDES, type Block } from "../data/guides";
-import { useForum, ago, CAT_STYLE } from "../forum";
+import { useForum, ago, CAT_STYLE, slugOf } from "../forum";
 import { REPO } from "../data/site";
 
 function NotReady() {
@@ -75,7 +75,7 @@ export function GuideTopic({ slug }: { slug: string }) {
         <div className="topic-meta">
           <span className="avatar team" aria-hidden="true"><I.sparkle width={16} /></span>
           <span>xmod team · pinned</span>
-          <span className={"tag " + (CAT_STYLE[g.category.toLowerCase().replace(/[^a-z]+/g, "-")] ?? "")}>{g.category}</span>
+          <span className={"tag " + (CAT_STYLE[slugOf(g.category)] ?? "")}>{g.category}</span>
         </div>
         <article className="card post"><Body blocks={g.body} /></article>
         <h2 className="replies-h">Replies</h2>
@@ -89,7 +89,7 @@ export function GuideTopic({ slug }: { slug: string }) {
 /** New topic: the first message creates the discussion (through giscus). */
 export function NewTopic() {
   const st = useForum();
-  const cats = st.status === "ready" ? st.categories.filter((c) => !["Announcements", "Polls"].includes(c.name)) : [];
+  const cats = st.status === "ready" ? st.categories.filter((c) => !["Announcements", "Polls", "News"].includes(c.name)) : [];
   const [catId, setCatId] = useState("");
   const [title, setTitle] = useState("");
   const [go, setGo] = useState(false);

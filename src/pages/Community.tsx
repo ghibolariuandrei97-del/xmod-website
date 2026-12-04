@@ -4,7 +4,7 @@ import { I } from "../components/Icons";
 import { PageHead } from "../components/Layout";
 import { REPO, wiki } from "../data/site";
 import { GUIDES } from "../data/guides";
-import { useForum, ago, CAT_STYLE, type Topic } from "../forum";
+import { useForum, ago, CAT_STYLE, slugOf, type Topic } from "../forum";
 
 const FORUM = `${REPO}/discussions`;
 type Sort = "latest" | "new" | "top" | "unanswered";
@@ -59,7 +59,7 @@ export default function Community() {
                     <span className="t-title"><span className="tag amber">Pinned</span> {g.title}</span>
                     <span className="t-meta">{g.summary}</span>
                   </span>
-                  <span className="t-side"><span className={"tag " + (CAT_STYLE[g.category.toLowerCase().replace(/[^a-z]+/g, "-")] ?? "")}>{g.category}</span><small>xmod team</small></span>
+                  <span className="t-side"><span className={"tag " + (CAT_STYLE[slugOf(g.category)] ?? "")}>{g.category}</span><small>xmod team</small></span>
                 </Link>
               ))}
 
