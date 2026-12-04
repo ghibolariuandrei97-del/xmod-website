@@ -1,0 +1,38 @@
+import type { ComponentType } from "react";
+import Home from "./pages/Home";
+import Features from "./pages/Features";
+import Docs from "./pages/Docs";
+import Nexus from "./pages/Nexus";
+import Ecosystem from "./pages/Ecosystem";
+import Developers from "./pages/Developers";
+import Downloads from "./pages/Downloads";
+import About from "./pages/About";
+import NotFound from "./pages/NotFound";
+
+export interface Route { path: string; title: string; description: string; Component: ComponentType }
+
+export const SITE_NAME = "xmod";
+export const SITE_URL = "https://ghibolariuandrei97-del.github.io/xmod-website";
+
+export const ROUTES: Route[] = [
+  { path: "/", Component: Home, title: "xmod — The next generation of GoldSrc modding",
+    description: "xmod is a Lua 5.4 scripting platform for Counter-Strike 1.6 / GoldSrc servers: a Metamod plugin with hot reload, sandboxing, async I/O, ReAPI hooks and Nexus client features." },
+  { path: "/features", Component: Features, title: "Features — xmod",
+    description: "Lua 5.4 scripting, Metamod architecture, integrated ReAPI, hot reload, xmod_query, Nexus, xbots, Codex, metalog, translator, admin system and C++ extensions." },
+  { path: "/docs", Component: Docs, title: "Documentation — xmod",
+    description: "The xmod documentation portal: search and browse every page of the xmod GitHub Wiki, from installation to native hooks." },
+  { path: "/nexus", Component: Nexus, title: "Nexus — the client half of xmod",
+    description: "Nexus brings real HUDs, windows, 3D effects and NexusScript — sandboxed Lua that runs on the player's PC — to Counter-Strike 1.6 servers." },
+  { path: "/ecosystem", Component: Ecosystem, title: "Ecosystem — xmod",
+    description: "The xmod ecosystem: core, extensions (xmod_query, Codex, ModCreator, xbots), libraries, the Nexus client, developer tools and packages." },
+  { path: "/developers", Component: Developers, title: "Developers — xmod",
+    description: "Build on xmod: Lua plugins, plugin lifecycle, development workflow, Codex, NexusScript and C++ extensions." },
+  { path: "/downloads", Component: Downloads, title: "Download xmod",
+    description: "Download the latest xmod release, extensions and tools. Changelog and installation steps." },
+  { path: "/about", Component: About, title: "About — xmod",
+    description: "Why xmod exists, its goals, architecture and philosophy, and its place in the GoldSrc ecosystem." },
+];
+
+export const NOT_FOUND: Route = { path: "/404", Component: NotFound, title: "Page not found — xmod", description: "This page does not exist." };
+
+export const findRoute = (path: string) => ROUTES.find((r) => r.path === path) ?? NOT_FOUND;
