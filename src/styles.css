@@ -386,3 +386,11 @@ a.topic:hover { background: var(--card); color: var(--text); }
 .post-body.gh h1, .post-body.gh h3 { font-size: 1.15rem; margin: 20px 0 8px; }
 .post-body.gh blockquote { margin: 0 0 1em; padding-left: 14px; border-left: 3px solid var(--border2); color: var(--muted); }
 .post-body.gh > :last-child { margin-bottom: 0; }
+.nt-body { border: 1px solid var(--border2); border-radius: 11px; overflow: hidden; background: var(--bg2); }
+.nt-tabs { display: flex; align-items: center; gap: 4px; padding: 6px 8px 0; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+.nt-tabs button { background: none; border: 0; color: var(--muted); font: 600 .85rem var(--sans); padding: 8px 12px; border-bottom: 2px solid transparent; cursor: pointer; }
+.nt-tabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--blue); }
+.nt-tabs span { margin-left: auto; font-size: .76rem; padding: 0 6px 6px; }
+.nt-body textarea { display: block; width: 100%; min-height: 240px; resize: vertical; border: 0; outline: none; background: transparent; color: var(--text); font: .95rem/1.6 var(--sans); padding: 14px 16px; }
+.nt-preview { padding: 14px 16px; min-height: 240px; }
+@media (max-width: 600px) { .nt-tabs span { display: none; } }
