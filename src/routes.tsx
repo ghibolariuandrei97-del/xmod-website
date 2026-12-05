@@ -10,6 +10,7 @@ import About from "./pages/About";
 import NotFound from "./pages/NotFound";
 import Converter from "./pages/Converter";
 import Community from "./pages/Community";
+import Generator from "./pages/Generator";
 import { Topic, NewTopic, GuideTopic } from "./pages/ForumTopic";
 import { GUIDES } from "./data/guides";
 
@@ -40,6 +41,8 @@ export const ROUTES: Route[] = [
   { path: "/community/topic", Component: Topic, title: "Topic — xmod forum", description: "A discussion on the xmod forum." },
   { path: "/community/new", Component: NewTopic, title: "New topic — xmod forum", description: "Start a new topic on the xmod forum." },
   ...GUIDES.map((g) => ({ path: `/community/guide/${g.slug}`, Component: () => <GuideTopic slug={g.slug} />, title: `${g.title} — xmod forum`, description: g.summary })),
+  { path: "/generator", Component: Generator, title: "xmod Generator — CS 1.6 models and maps from scripts",
+    description: "xmod Generator builds Counter-Strike 1.6 models (.mdl), maps (.bsp), sprites and skyboxes from XGS scripts, with its own BSP compiler, procedural materials and generated xmod plugins." },
   { path: "/about", Component: About, title: "About — xmod",
     description: "Why xmod exists, its goals, architecture and philosophy, and its place in the GoldSrc ecosystem." },
 ];

@@ -77,6 +77,7 @@ export function Footer() {
               <li><Link to="/developers">Developers</Link></li>
               <li><Ext href={wiki("Your-First-Plugin")}>First plugin</Ext></li>
               <li><Link to="/converter">Pawn → Lua converter</Link></li>
+              <li><Link to="/generator">xmod Generator</Link></li>
               <li><Ext href={wiki("Function-Index")}>Function index</Ext></li>
             </ul>
           </div>
