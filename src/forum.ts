@@ -4,7 +4,7 @@ import { GISCUS_REPO } from "./components/Giscus";
 
 export interface Topic {
   n: number; title: string; url: string; created: string; updated: string; votes: number; answered: boolean; locked: boolean;
-  excerpt: string; author: { login: string; avatar: string } | null; category?: string; replies: number; last: { at: string; by: string | null } | null;
+  excerpt: string; html?: string; author: { login: string; avatar: string } | null; category?: string; replies: number; last: { at: string; by: string | null } | null;
 }
 export interface Category { id: string; name: string; slug: string; description: string; isAnswerable: boolean }
 export interface ForumData { ok: boolean; updated: string; enabled?: boolean; repoId?: string; categories?: Category[]; total?: number; topics?: Topic[]; error?: string }

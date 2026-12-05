@@ -379,3 +379,10 @@ a.topic:hover { background: var(--card); color: var(--text); }
 .new-topic input, .new-topic select { height: 46px; border-radius: 11px; border: 1px solid var(--border2); background: var(--bg2); color: var(--text); font: 1rem var(--sans); padding: 0 14px; outline: none; }
 .new-topic input:focus, .new-topic select:focus { border-color: var(--blue); }
 .btn[disabled] { opacity: .5; cursor: default; transform: none; }
+.post-body.gh img { max-width: 100%; height: auto; border-radius: 8px; }
+.post-body.gh pre { background: rgba(8, 11, 18, .6); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; overflow-x: auto; font: .82rem/1.6 var(--mono); }
+.post-body.gh pre code { background: none; border: 0; padding: 0; }
+.post-body.gh a { word-break: break-word; }
+.post-body.gh h1, .post-body.gh h3 { font-size: 1.15rem; margin: 20px 0 8px; }
+.post-body.gh blockquote { margin: 0 0 1em; padding-left: 14px; border-left: 3px solid var(--border2); color: var(--muted); }
+.post-body.gh > :last-child { margin-bottom: 0; }

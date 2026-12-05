@@ -38,6 +38,8 @@ export function Topic() {
                 <Ext href={t.url} className="muted" style={{ marginLeft: "auto", fontSize: ".85rem" }}>View on GitHub ↗</Ext>
               </div>
             )}
+            {t?.html && <article className="card post"><div className="post-body gh" dangerouslySetInnerHTML={{ __html: t.html }} /></article>}
+            {t?.html && <h2 className="replies-h">Replies</h2>}
             {st.status === "loading" && <p className="muted">Loading…</p>}
             {st.status === "ready" && (st.repoId ? <Giscus repoId={st.repoId} mapping="number" term={String(n)} /> : <NotReady />)}
           </>

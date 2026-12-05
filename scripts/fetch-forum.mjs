@@ -16,7 +16,7 @@ const query = `query($owner: String!, $name: String!) {
     discussions(first: 100, orderBy: { field: UPDATED_AT, direction: DESC }) {
       totalCount
       nodes {
-        number title url createdAt updatedAt upvoteCount isAnswered locked bodyText
+        number title url createdAt updatedAt upvoteCount isAnswered locked bodyText bodyHTML
         author { login avatarUrl }
         category { name slug }
         comments(last: 1) { totalCount nodes { createdAt author { login } } }
@@ -46,6 +46,7 @@ async function main() {
       n: d.number, title: d.title, url: d.url, created: d.createdAt, updated: d.updatedAt,
       votes: d.upvoteCount, answered: d.isAnswered, locked: d.locked,
       excerpt: (d.bodyText || "").replace(/\s+/g, " ").slice(0, 220),
+      html: (d.bodyHTML || "").length < 60000 ? d.bodyHTML : "",   // rendered and sanitised by GitHub
       author: d.author ? { login: d.author.login, avatar: d.author.avatarUrl } : null,
       category: d.category?.slug, replies: d.comments.totalCount,
       last: d.comments.nodes[0] ? { at: d.comments.nodes[0].createdAt, by: d.comments.nodes[0].author?.login ?? null } : null,
