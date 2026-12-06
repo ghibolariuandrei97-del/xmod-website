@@ -72,7 +72,7 @@ export default function Home() {
         <div className="wrap">
           <Reveal className="head center">
             <div className="eyebrow">Watch</div>
-            <h2>xmod in <span className="grad">90 seconds.</span></h2>
+            <h2>xmod in <span className="grad">3 minutes.</span></h2>
           </Reveal>
           <Reveal className="video-frame">
             <video controls preload="none" playsInline poster={`${BASE}media/xmod-presentation.jpg`} aria-label="xmod presentation video">
