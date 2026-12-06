@@ -11,6 +11,7 @@ import NotFound from "./pages/NotFound";
 import Converter from "./pages/Converter";
 import Community from "./pages/Community";
 import Generator from "./pages/Generator";
+import Physics from "./pages/Physics";
 import { Topic, NewTopic, GuideTopic } from "./pages/ForumTopic";
 import { GUIDES } from "./data/guides";
 
@@ -28,8 +29,10 @@ export const ROUTES: Route[] = [
     description: "The xmod documentation portal: search and browse every page of the xmod GitHub Wiki, from installation to native hooks." },
   { path: "/nexus", Component: Nexus, title: "Nexus — the client half of xmod",
     description: "Nexus brings real HUDs, windows, 3D effects and NexusScript — sandboxed Lua that runs on the player's PC — to Counter-Strike 1.6 servers." },
+  { path: "/physics", Component: Physics, title: "xmod_physics — real physics for Counter-Strike 1.6",
+    description: "xmod_physics puts Jolt Physics inside the CS 1.6 server: the map is solid, objects fall, roll, float and break, joints, drivable cars, gravity gun, force fields — all scriptable in Lua." },
   { path: "/ecosystem", Component: Ecosystem, title: "Ecosystem — xmod",
-    description: "The xmod ecosystem: core, extensions (xmod_query, Codex, ModCreator, xbots), libraries, the Nexus client, developer tools and packages." },
+    description: "The xmod ecosystem: core, extensions (xmod_query, Codex, ModCreator, xmod_physics, xbots), libraries, the Nexus client, developer tools and packages." },
   { path: "/developers", Component: Developers, title: "Developers — xmod",
     description: "Build on xmod: Lua plugins, plugin lifecycle, development workflow, Codex, NexusScript and C++ extensions." },
   { path: "/downloads", Component: Downloads, title: "Download xmod",

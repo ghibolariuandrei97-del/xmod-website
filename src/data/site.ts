@@ -21,17 +21,19 @@ export const PACKAGES_SNAPSHOT: Pkg[] = [
   { name: "codex", version: "1.1.0", file: "xmod_codex_1.1.0.zip" },
   { name: "xbot", title: "xbots", version: "1.0.3", file: "xmod_bots_1.0.3.zip" },
   { name: "modcreator", title: "ModCreator", version: "1.0.0", file: "modCreator.zip" },
+  { name: "physics", title: "xmod_physics", kind: "extension", version: "1.0.0", file: "xmod_physics_1.0.0.zip", description: "Real rigid-body physics (Jolt): the map is solid, objects, joints, cars, water, gravity gun, breakables.", requires: ["xmod"] },
   { name: "war3", title: "Warcraft 3 FT", kind: "plugin", version: "1.0", file: "war3.lua", description: "Warcraft 3 races, skills and levels for CS 1.6 (single xmod plugin).", requires: ["xmod"] },
   { name: "xzombie", title: "XZombie", kind: "mod", version: "1.0.1", file: "xzombie_1.0.1.zip", description: "Zombie mod with Nexus HUD, Nemesis mode and effects.", requires: ["xmod"] },
   { name: "dronerush", title: "Drone Rush", kind: "mod", version: "1.0", file: "drone_rush_1.0.zip", description: "Drone waves built with ModCreator.", requires: ["xmod", "modcreator"] },
 ];
 
-export const VERSION = { xmod: "0.4.5", nexus: "3.0", codex: "1.1.0", modcreator: "1.0.0", xbots: "1.0.3", xcmd: "1.1.0" };
+export const VERSION = { xmod: "0.4.5", nexus: "3.0", codex: "1.1.0", modcreator: "1.0.0", physics: "1.0.0", xbots: "1.0.3", xcmd: "1.1.0" };
 
 export const NAV = [
   { to: "/features", label: "Features" },
   { to: "/docs", label: "Docs" },
   { to: "/nexus", label: "Nexus" },
+  { to: "/physics", label: "Physics" },
   { to: "/ecosystem", label: "Ecosystem" },
   { to: "/developers", label: "Developers" },
   { to: "/converter", label: "Converter" },

@@ -86,7 +86,7 @@ export default function Docs() {
           <div>
             <div className="note blue" style={{ marginBottom: 44 }}>
               Links open the wiki on GitHub. AI assistants work best with the knowledge files shipped in every package:
-              <code>xmod_skills.md</code>, <code>codex_skills.md</code>, <code>modcreator_skills.md</code>, <code>xmod_skills_bots.md</code>.
+              <code>xmod_skills.md</code>, <code>codex_skills.md</code>, <code>modcreator_skills.md</code>, <code>physics_skills.md</code>, <code>xmod_skills_bots.md</code>.
             </div>
             {DOC_GROUPS.map((g) => (
               <Reveal key={g.id} className="doc-group">

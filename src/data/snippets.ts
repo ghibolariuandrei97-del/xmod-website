@@ -217,3 +217,68 @@ export const CONSOLE = `
 > xmod reload       # rebuild the Lua state, run every plugin again
 > xmod plugins      # list plugins (and why one is DISABLED)
 `;
+
+export const PHYS_FIRST = `
+local P = require("physics")
+P.want("models/w_backpack.mdl")            -- models you spawn are precached at the top
+
+xmod.cmd.say("/bag", "", function(id)
+  local r = P.aim(id, 300)                  -- what the player looks at
+  if not r then return end
+  local bag = P.prop("models/w_backpack.mdl", { r.pos[1], r.pos[2], r.pos[3] + 30 }, { mass = 15 })
+  bag:push(0, 0, 300)                       -- throw it up
+  bag:on_contact(function(self, other, speed)
+    if speed > 300 then xmod.log("bonk at " .. math.floor(speed) .. " u/s") end
+  end, 200)
+end)
+
+P.gravgun()                                 -- knife: right click grab, left click throw
+P.on("ready", function()                    -- every map: its small crates become real objects
+  local e = xmod.ent.find(0, "func_breakable")
+  while e > 0 do pcall(P.from_entity, e, { mass = 25 }); e = xmod.ent.find(e, "func_breakable") end
+end)
+`.trim();
+
+export const PHYS_JOINTS = `
+local P = require("physics")
+
+-- a seesaw: a plank on a hinge, +-20 degrees
+local plank = P.box{ size = { 240, 40, 8 }, origin = { x, y, z + 30 }, mass = 50 }
+P.hinge(plank, nil, { x, y, z + 30 }, { 0, 1, 0 }, { min = -20, max = 20 })
+
+-- a sign hanging from a ball joint, a crate on a spring
+local sign = P.box{ size = { 4, 48, 32 }, origin = { x, y + 150, z + 120 }, mass = 5 }
+P.ball(sign, nil, { x, y + 150, z + 140 })
+local crate = P.box{ size = 24, origin = { x, y - 150, z + 100 }, mass = 10 }
+P.spring(crate, nil, { point2 = { x, y - 150, z + 180 }, frequency = 1.5 })
+
+-- a weld that snaps under load
+P.weld(heavy_box, nil, { break_force = 5000 }):on_break(function() xmod.log("snap!") end)
+
+-- a door that swings open when shot
+local door = P.from_entity(door_ent, { mass = 40 })
+local hinge = P.hinge(door, nil, hinge_point, { 0, 0, 1 }, { min = 0, max = 100 })
+door:on_shot(function() hinge:motor("velocity", 120, 3000) end)
+`.trim();
+
+export const PHYS_CAR = `
+local P = require("physics")
+P.want("models/mycars/buggy.mdl")
+
+xmod.cmd.say("/car", "", function(id)
+  local r = P.aim(id, 250); if not r then return end
+  local car = P.vehicle{ origin = { r.pos[1], r.pos[2], r.pos[3] + 40 },
+    model = "models/mycars/buggy.mdl", size = { 112, 56, 28 }, mass = 1100,
+    torque = 600, gears = 5, four_wd = false }
+  -- players look at it and press +use: W/S gas and brake, A/D steer, jump = handbrake
+end)
+
+P.on("vehicle", function(car, player, entered)
+  xmod.msg.chat(player, entered and "Drive safe!" or "Bye!")
+end)
+
+-- wind, magnets, zero-g
+P.field{ type = "wind", origin = pos, radius = 500, strength = 900, dir = { 1, 0, 0 } }
+P.field{ type = "gravity", origin = pos, radius = 300, strength = 30, players = true }
+P.explode(pos, 380, 45000)
+`.trim();

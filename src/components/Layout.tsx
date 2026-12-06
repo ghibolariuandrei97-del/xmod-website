@@ -65,6 +65,7 @@ export function Footer() {
             <ul>
               <li><Link to="/features">Features</Link></li>
               <li><Link to="/nexus">Nexus</Link></li>
+              <li><Link to="/physics">Physics</Link></li>
               <li><Link to="/ecosystem">Ecosystem</Link></li>
               <li><Link to="/community">Forum</Link></li>
               <li><Link to="/about">About</Link></li>
@@ -92,7 +93,7 @@ export function Footer() {
           </div>
         </div>
         <div className="foot-bottom">
-          <span>xmod {VERSION.xmod} · Nexus {VERSION.nexus} · Codex {VERSION.codex} · ModCreator {VERSION.modcreator} · xbots {VERSION.xbots}</span>
+          <span>xmod {VERSION.xmod} · Nexus {VERSION.nexus} · Codex {VERSION.codex} · ModCreator {VERSION.modcreator} · Physics {VERSION.physics} · xbots {VERSION.xbots}</span>
           <span>Counter-Strike and GoldSrc are trademarks of Valve Corporation. xmod is an independent project.</span>
         </div>
       </div>

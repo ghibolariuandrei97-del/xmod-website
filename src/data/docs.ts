@@ -75,6 +75,10 @@ export const DOC_GROUPS: DocGroup[] = [
     { page: "ModCreator-Weapons", title: "Weapons", desc: "Custom weapons on a base CS weapon." },
     { page: "ModCreator-Native-API", title: "Tools & native API", desc: "Named private data, effects, helpers." },
   ] },
+  { id: "physics", title: "Physics", icon: "atom", links: [
+    { page: "Physics", title: "xmod_physics", desc: "Real physics with Jolt: install, what it does, cvars, limits." },
+    { page: "Physics-API", title: "Physics API", desc: "Objects, joints, vehicles, queries, fields, gravity gun, breakables, events." },
+  ] },
   { id: "metalog", title: "Metalog", icon: "log", links: [
     { page: "Library-metalog", title: "metalog", desc: "Logging and debugging: levels, Markdown files, master switch." },
   ] },

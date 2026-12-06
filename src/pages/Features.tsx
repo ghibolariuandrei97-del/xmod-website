@@ -113,7 +113,7 @@ const FEATURES: Feature[] = [
   { id: "extensions", tag: "C++", title: "Extension ecosystem", short: "Add your own xmod.<namespace> functions in C++, without touching the core.",
     tech: <>An extension is an ordinary Metamod plugin loaded after xmod. Sync functions run on the game thread; async functions run on worker threads
       and call a Lua callback later. Data crosses as value trees; handles are integers, and jobs on the same handle run in order.
-      xmod_query, Codex, ModCreator and xbots are all built this way. Template: <code>extensions/xmod_hello/</code>.</>,
+      xmod_query, Codex, ModCreator, xmod_physics and xbots are all built this way. Template: <code>extensions/xmod_hello/</code>.</>,
     code: EXT_CPP, lang: "text", file: "extensions/xmod_demo/demo.cpp", link: ["Writing-Extensions", "Writing extensions"] },
 ];
 
@@ -145,6 +145,7 @@ export default function Features() {
           <Reveal className="head"><h2>Also in the box</h2></Reveal>
           <div className="grid g3">
             {[
+              ["xmod_physics", "Real physics with Jolt: the map is solid, objects roll, float and break, joints, drivable cars, a gravity gun — bullets and grenades push everything.", "Physics"],
               ["ModCreator", "Make whole mods in Lua: entity classes, NPC AI, rounds, custom teams and objectives, custom weapons.", "ModCreator"],
               ["Typed storage", "xmod.vault, xmod.kv and xmod.fs: typed vaults with backups and checksums, key-value stores, files.", "API-Storage"],
               ["Libraries", "util, menu, vote and json ship with the core, ready for require().", "Libraries"],

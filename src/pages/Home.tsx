@@ -60,7 +60,7 @@ export default function Home() {
         <div className="wrap">
           <Reveal className="stats">
             <div><b className="grad">Lua 5.4</b><span>embedded in a C++17 Metamod plugin</span></div>
-            <div><b>4</b><span>C++ extensions: query, Codex, ModCreator, xbots</span></div>
+            <div><b>5</b><span>C++ extensions: query, Codex, ModCreator, physics, xbots</span></div>
             <div><b>{docs.length}</b><span>wiki pages of documentation</span></div>
             <div><b>2</b><span>platforms: Windows and Linux, listen and dedicated</span></div>
           </Reveal>

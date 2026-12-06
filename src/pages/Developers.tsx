@@ -172,6 +172,7 @@ static void xext_shutdown(void) {}
               <li><code>xmod_skills.md</code> — the core, libraries and Nexus</li>
               <li><code>codex_skills.md</code> — Codex</li>
               <li><code>modcreator_skills.md</code> — ModCreator</li>
+              <li><code>physics_skills.md</code> — xmod_physics</li>
               <li><code>xmod_skills_bots.md</code> — xbots</li>
             </ul>
           </Reveal>

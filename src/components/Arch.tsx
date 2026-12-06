@@ -11,7 +11,7 @@ export function ArchDiagram() {
   return (
     <svg className="arch" viewBox="0 0 760 540" role="img" aria-labelledby="arch-t arch-d">
       <title id="arch-t">xmod architecture</title>
-      <desc id="arch-d">Lua plugins and libraries run on the xmod core, a Metamod plugin with an embedded Lua 5.4 VM. C++ extensions (xmod_query, Codex, ModCreator, xbots) add namespaces through the extension API. Metamod connects xmod to the HLDS engine and the game DLL. Nexus, built into the core, talks to the Nexus client on the players' PCs.</desc>
+      <desc id="arch-d">Lua plugins and libraries run on the xmod core, a Metamod plugin with an embedded Lua 5.4 VM. C++ extensions (xmod_query, Codex, ModCreator, xmod_physics, xbots) add namespaces through the extension API. Metamod connects xmod to the HLDS engine and the game DLL. Nexus, built into the core, talks to the Nexus client on the players' PCs.</desc>
       <defs>
         <linearGradient id="coreg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#14284a" /><stop offset="1" stopColor="#21184a" /></linearGradient>
         <linearGradient id="flowg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#60a5fa" /><stop offset="1" stopColor="#a78bfa" /></linearGradient>
@@ -40,11 +40,11 @@ export function ArchDiagram() {
 
       {/* extensions */}
       <text className="sub mono" x={530} y={22} fontSize={10.5} letterSpacing="1.5">C++ EXTENSIONS</text>
-      {[["xmod_query", "SQL · HTTP · sockets", 34], ["Codex", "native call · hook · patch", 98], ["ModCreator", "NPCs · rounds · weapons", 162], ["xbots", "human-like bots", 226]].map(([t, s, y]) => (
+      {[["xmod_query", "SQL · HTTP · sockets", 32], ["Codex", "native call · hook · patch", 88], ["ModCreator", "NPCs · rounds · weapons", 144], ["xmod_physics", "Jolt physics · joints · cars", 200], ["xbots", "human-like bots", 256]].map(([t, s, y]) => (
         <g key={t as string}>
-          <rect className="box" x={530} y={y as number} width={210} height={52} rx={11} />
-          <text x={546} y={(y as number) + 22} fontSize={13.5} fontWeight={600}>{t}</text>
-          <text className="sub" x={546} y={(y as number) + 39} fontSize={10.5}>{s}</text>
+          <rect className="box" x={530} y={y as number} width={210} height={46} rx={11} />
+          <text x={546} y={(y as number) + 20} fontSize={13.5} fontWeight={600}>{t}</text>
+          <text className="sub" x={546} y={(y as number) + 35} fontSize={10.5}>{s}</text>
         </g>
       ))}
       <path d="M530 150 C 515 150, 515 200, 500 200" stroke="url(#flowg)" strokeWidth={1.6} fill="none" className="flow" markerEnd="url(#ah)" />
