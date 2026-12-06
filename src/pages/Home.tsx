@@ -1,4 +1,4 @@
-import { Link, Ext } from "../router";
+import { Link, Ext, BASE } from "../router";
 import { I } from "../components/Icons";
 import { Code, CodeTabs } from "../components/Code";
 import { ArchDiagram } from "../components/Arch";
@@ -63,6 +63,21 @@ export default function Home() {
             <div><b>5</b><span>C++ extensions: query, Codex, ModCreator, physics, xbots</span></div>
             <div><b>{docs.length}</b><span>wiki pages of documentation</span></div>
             <div><b>2</b><span>platforms: Windows and Linux, listen and dedicated</span></div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* video */}
+      <section className="section tight" style={{ paddingTop: 0 }}>
+        <div className="wrap">
+          <Reveal className="head center">
+            <div className="eyebrow">Watch</div>
+            <h2>xmod in <span className="grad">90 seconds.</span></h2>
+          </Reveal>
+          <Reveal className="video-frame">
+            <video controls preload="none" playsInline poster={`${BASE}media/xmod-presentation.jpg`} aria-label="xmod presentation video">
+              <source src={`${BASE}media/xmod-presentation.mp4`} type="video/mp4" />
+            </video>
           </Reveal>
         </div>
       </section>
